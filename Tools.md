@@ -1,0 +1,75 @@
+# 1. Dev.py tools
+
+The script works like a makefile using goals to run. There are:
+- conan: install the c++ packages needed by the project and put all the cmake files to find the packages in the build dir.
+- cmake: for cmake configure step and reconfigure step (will run conan if no build dir is found).
+- build: using the generator chosen during previous step (will run cmake if no build dir is found).
+- run: run the last generated executable.
+- ctest: run unit tests from GTest using ctest.
+- pytest: run integration tests using pytest.
+- build_ref: build the reference outputs for integration tests (run it only if the software's output improved, and **if you know for sure that it's stable**.)
+- clean: remove the buid folder and the generated outputs of the integration tests
+
+You can run `./dev.py --help` for more options.
+
+# 2. Holo file inspector
+
+Allow to view the header and extract/change parameters inside a `.holo` file. The tools can be downloaded at [each releases](https://github.com/DigitalHolography/Holovibes/releases).
+
+The format of these files can be found [here](docs/Holo%20file%20format.md).
+
+# 3. Benchmarking
+
+It's a way to compare the performance of different versions of the project. It's important to run it before creating a new release.
+Create the `[appdata]/Holovibe/[version]/benchmark` folder (if it doesn't exist), benchmarking csv will be saved in this folder. Then do a clean compile in debug mode and run
+```sh
+dev.py run --benchmark
+```
+
+To compare two benchmark files use the [Benchmark viewer](https://github.com/TitouanGragnic/benchmark-viewer)
+
+*You are invited to improve the protocol, the benchmark informations gathering in the Information Worker and the BenchmarkViewer file.*
+
+# 4. Holovibes Python scripts
+
+## Requirements
+
+*Note: It is recommended to move the `python/` folder from Holovibes installation directory (usually `C:/Program Files/Holovibes/X.X.X/`) to another place to avoid permissions issues.*
+
+1. Have [python3](https://www.python.org/downloads/) installed
+2. Install dependencies with `pip install -r requirements.txt`
+
+### convert_holo.py
+
+| From  | To    | Command                                         |
+|-------|-------|-------------------------------------------------|
+| .holo | .avi  | `python3 convert_holo.py input.holo output.avi` |
+| .holo | .mp4  | `python3 convert_holo.py input.holo output.mp4` |
+| .holo | .raw  | `python3 convert_holo.py input.holo output.raw` |
+| .raw  | .holo | `python3 convert_holo.py input.raw output.holo` |
+
+For .avi and .mp4 you can specify the output video FPS (by default 20) with `--fps 30`.
+
+*Note: when creating a .holo from a .raw the program will prompt the user mandatory parameters: width, height, bytes per pixel and number of frames.*
+
+### add_missing_compute_settings.py
+
+Used to add/remove compute_settings from .holo and .json when changes have been made in the code.
+
+The script must be run in the tests folder :
+```sh
+Holovibes/tests>$ ./add_missing_compute_settings.py [json_name] [holo_name]
+```
+json_name and holo_name are the .json and .holo that the script will modify. If you don't specify the names, it will modify all the **holovibes.json** and **ref.holo** recursively in the current folder and subfolders.
+
+In order to add and remove keys, modify the directory "new_key_values" in the file. Here is an example usage:
+```py
+directory_path = '.'  # Change this to the directory where your JSON files are located
+new_key_values = {
+    ("image_rendering", "input_filter"): {"enabled": False, "type": "None"}, # Adds a key
+    ("color_composite_image", "hsv", "slider_shift"): None, # Removes the key
+    ("color_composite_image", "hsv", "h", "slider_shift"): {"max": 1.0,"min": 0.0}, # Adds the key
+    ("color_composite_image", "hsv", "h", "frame_index", "activated"): False, # Adds the key
+    ("color_composite_image", "hsv", "h", "blur"): None, # Removes the key
+}
+```

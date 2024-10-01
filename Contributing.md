@@ -48,7 +48,7 @@ find . \( -name "*.hh" -o -name "*.hxx" -o -name "*.cc" -o -name "*.cuh" -o -nam
      - Link the pull request to issues you are fixing.
 5. When your pull request is approved by two people ore more you can merge it.
 
-## 3. Creating a release
+# Creating a release
 
 Before making a release make sure you have the cameras SDK.
 

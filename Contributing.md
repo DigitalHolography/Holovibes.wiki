@@ -36,23 +36,17 @@ find . \( -name "*.hh" -o -name "*.hxx" -o -name "*.cc" -o -name "*.cuh" -o -nam
 
 # Developing New Features
 
-1. Always create a new branch from `dev` for any new feature or bug fix:
+1. Always create a new branch from `dev` for any new feature or bug fix.
+2. Commit your changes using the [React convention](https://github.com/ubilabs/react-geosuggest/blob/main/CONVENTIONS.md).
+3. If your features impact the front or how the user use the application, **add a changelog entry**:
+     - Add a new entry in the `CHANGELOG.md` file.
+     - Follow the format: `## [Unreleased]` -> `## [Version]`.
 
-```sh
-git checkout -b feature/new-feature dev
-```
-or
-```sh
-git switch -c feature/new-feature dev
-```
-
-2. If your feature impact the front or how the user use the application, **add a changelog entry**:
-- Add a new entry in the `CHANGELOG.md` file.
-- Follow the format: `## [Unreleased]` -> `## [Version]`.
-
-3. Commit your changes using the [React convention](https://github.com/ubilabs/react-geosuggest/blob/main/CONVENTIONS.md).
-
-4. **Create a Pull Request**: Go to the GitHub repository and create a pull request from your feature branch to `dev`.
+4. When done, **create a Pull Request**:
+     - Go to the GitHub repository and create a pull request from your feature branch to `dev`.
+     - Add a very clear description.
+     - Link the pull request to issues you are fixing.
+5. When your pull request is approved by two people ore more you can merge it.
 
 ## 3. Creating a release
 

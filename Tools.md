@@ -1,14 +1,16 @@
 # 1. Dev.py tools
 
-The script works like a makefile using goals to run. There are:
-- conan: install the c++ packages needed by the project and put all the cmake files to find the packages in the build dir.
-- cmake: for cmake configure step and reconfigure step (will run conan if no build dir is found).
-- build: using the generator chosen during previous step (will run cmake if no build dir is found).
-- run: run the last generated executable.
-- ctest: run unit tests from GTest using ctest.
-- pytest: run integration tests using pytest.
-- build_ref: build the reference outputs for integration tests (run it only if the software's output improved, and **if you know for sure that it's stable**.)
-- clean: remove the buid folder and the generated outputs of the integration tests
+The script works like a makefile using goals to run.
+
+| Goal | Description |
+| --- | --- |
+| `install` | install the c++ packages needed by the project and put all the cmake files to find the packages in the build dir. |
+| `cmake`|  cmake configure step and reconfigure step (will run conan if no build dir is found). |
+| `build` | using the generator chosen during previous step (will run cmake if no build dir is found). |
+| `run` | run the latest generated executable. |
+| `pytest` | run integration tests using pytest. |
+| `build_ref` | build reference outputs for integration tests (run it only **if you know for sure that it's stable**.) |
+| `clean` | remove the build folder and the generated outputs of the integration tests. |
 
 You can run `./dev.py --help` for more options.
 
@@ -16,12 +18,12 @@ You can run `./dev.py --help` for more options.
 
 Allow to view the header and extract/change parameters inside a `.holo` file. The tools can be downloaded at [each releases](https://github.com/DigitalHolography/Holovibes/releases).
 
-The format of these files can be found [here](docs/Holo%20file%20format.md).
+The format of these files can be found [here](https://github.com/DigitalHolography/Holovibes/blob/dev/docs/Holo%20file%20format.md).
 
 # 3. Benchmarking
 
 It's a way to compare the performance of different versions of the project. It's important to run it before creating a new release.
-Create the `[appdata]/Holovibe/[version]/benchmark` folder (if it doesn't exist), benchmarking csv will be saved in this folder. Then do a clean compile in debug mode and run
+Create the `[AppData]/Holovibe/[version]/benchmark` folder (if it doesn't exist), benchmarking csv will be saved in this folder. Then do a clean compile in debug mode and run
 ```sh
 dev.py run --benchmark
 ```

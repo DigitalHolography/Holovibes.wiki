@@ -1,18 +1,6 @@
-# 1. Requirements
+# 1. Initial setup
 
-To develop for Holovibes, ensure you have the following software installed:
-
-- GIT
-- CMake
-- Visual Studio 2022 with C++ Desktop Development
-- CUDA 12.6
-- Python 3.8.10
-- NSIS
-- Conan 2.7.0
-
-# 2. Initial setup
-
-1. **Install GIT** from [here](https://github.com/git-for-windows/git/releases/download/v2.43.0.windows.1/Git-2.43.0-64-bit.exe).
+1. **Install GIT** from [here](https://github.com/git-for-windows/git/releases/download/v2.43.0.windows.1/Git-2.43.0-64-bit.exe). ANd install CMake
 2. **Install Visual Studio 2022** from [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&channel=Release&version=VS2022&source=VSLandingPage&cid=2030&passive=false).
    - The minimum requirements in _Components_ (installable from Visual Studio installer) are the following:
       - Desktop applications in C++
@@ -40,13 +28,10 @@ To develop for Holovibes, ensure you have the following software installed:
    $ pip install conan && conan profile detect --force
    ```
 
->Bitflow frames grabber and euresys frames grabber SDKs must be installed on the computer when making a release executable or it will not contains the dll required to load the camera.
-> - [BitFlow SDK 6.6](http://www.bitflow.com/downloads/bfsdk66.zip)
-> - [Euresys EGrabber for Coaxlink](https://euresys.com/en/Support/Download-area)
+# 2. Building the project
 
-# 3. Building the project
-
-All commands (except cpack) must be run at the root of the project:
+> [!NOTE]
+> All commands (except cpack) must be run at the root of the project:
 
 1. **Install Dependencies (once)**:
    ```sh

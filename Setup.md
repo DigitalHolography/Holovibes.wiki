@@ -1,6 +1,6 @@
 # 1. Initial setup
 
-1. **Install GIT** from [here](https://github.com/git-for-windows/git/releases/download/v2.43.0.windows.1/Git-2.43.0-64-bit.exe). ANd install CMake
+1. **Install GIT** from [here](https://github.com/git-for-windows/git/releases/download/v2.43.0.windows.1/Git-2.43.0-64-bit.exe). And install CMake.
 2. **Install Visual Studio 2022** from [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&channel=Release&version=VS2022&source=VSLandingPage&cid=2030&passive=false).
    - The minimum requirements in _Components_ (installable from Visual Studio installer) are the following:
       - Desktop applications in C++
@@ -33,44 +33,15 @@
 > [!NOTE]
 > All commands (except cpack) must be run at the root of the project:
 
-1. **Install Dependencies (once)**:
-   ```sh
-   $ conan install . --build missing --settings compiler.cppstd=20 --settings build_type=Release
-   ```
-   OR
-   ```sh
-   $ ./dev.py install
-   ```
+| Action | Simple command | Complete command |
+| --- | --- | --- |
+| Install Dependencies (once) | `./dev.py install` | `conan install . --build missing --settings compiler.cppstd=20 --settings build_type=Release` |
+| Configure CMake | `./dev.py cmake` | `build\generators\conanbuild.bat && cmake --preset conan-release` |
+| Building | `./dev.py build` | `build\generators\conanbuild.bat && cmake --build --preset conan-release` |
+| Running | `./dev.py run` | |
+| Create an Installer (you must be in build/bin) | `cpack` | |
 
-2. **Configure the CMake Project**:
-   ```sh
-   $ build\generators\conanbuild.bat && cmake --preset conan-release
-   ```
-   OR
-   ```sh
-   $ ./dev.py cmake
-   ```
-
-3. **Build the Project**:
-   ```sh
-   $ build\generators\conanbuild.bat && cmake --build --preset conan-release
-   ```
-   OR
-   ```sh
-   $ ./dev.py build
-   ```
-
-4. **Run the Project**:
-   ```sh
-   $ ./dev.py run
-   ```
-
-5. **Create an Installer (you must be in the build/bin folder)**:
-   ```sh
-   $ cpack
-   ```
-
-# 4. Troubleshooting
+# 3. Troubleshooting
 
 - 2021-10-04: If you encounter the issue `clang_rt.asan_dbg_dynamic-x86_64.dll: cannot open shared object file: No such file or directory`. You have to find the file and put it in your PATH or copy it into the build directory for it to work
 - 2021-12-03: If `./dev.py` tells you that it cannot find conan or cmake. Please check if it's in your PATH.

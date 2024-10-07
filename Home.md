@@ -101,22 +101,6 @@ If you want to use a custom widget, you can change its class in the `.ui` file d
    ```
    - Implement the function that will be called when the notifier is triggered.
 
-# 8. Documentation
-
-## 8.1 Generate documentation
-
-Generate the documentation using Doxygen (you need to install it before):
-
-```sh
-$ ./dev.py doc
-```
-
-This will compile the documentation and open it in your default browser.
-
-## 8.2 Write documentation
-
-Follow [these recommandation](docs/Doxygen/DOCUMENTING.md)
-
 # 9. Test
 
 The framework used is [PyTest](https://github.com/pytest-dev/pytest). Integration testing is done using the CLI mode of Holovibes.

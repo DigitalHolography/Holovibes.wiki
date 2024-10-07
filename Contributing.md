@@ -50,7 +50,10 @@ find . \( -name "*.hh" -o -name "*.hxx" -o -name "*.cc" -o -name "*.cuh" -o -nam
 
 # Creating a release
 
-Before making a release make sure you have the cameras SDK.
+> [!NOTE]
+> Bitflow frames grabber and euresys frames grabber SDKs must be installed on the computer when making a release executable or it will not contains the dll required to load the camera.
+> - [BitFlow SDK 6.6](http://www.bitflow.com/downloads/bfsdk66.zip)
+> - [Euresys EGrabber for Coaxlink](https://euresys.com/en/Support/Download-area)
 
 1.  Merge all your feature branches on `dev`.
 2.  Update `CHANGELOG.md`.

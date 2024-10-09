@@ -28,7 +28,7 @@ For single line comments:
 ```
 
 If more than 3 functions/variables shares a common logic you can create a group like so:
-```{.cc}
+```.cpp
 /*! \name {category name}
  * \{
  *
@@ -68,7 +68,7 @@ Describe:
 
 ## Enum
 
-Add these before an enum declaration:
+Add these lines before an enum declaration:
 ```cpp
 /*! \enum {name}
  *  \brief {description}
@@ -81,7 +81,7 @@ Add these before an enum declaration:
 
 ## Class, struct
 
-Add these before the declaration:
+Add this before the declaration:
 ```cpp
 /*! \class {name}
  *  \brief {description}
@@ -117,7 +117,8 @@ A complete function comments looks like:
 | `in out` | Used when the function reads and also writes to the variable (ex: inplace function) |
 
 > [!WARNING]
-> No need to comment getters and setters or any other function that does not have any logic.
+> - No need to comment getters and setters or any other function that does not have any logic.
+> - Prefer commenting functions in the header.
 
 ## Variables/attributes
 

@@ -9,31 +9,117 @@ $ ./dev.py doc
 
 ## General format:
 
+> [!NOTE]
+> - Use `\` to include [Doxygen commands](https://www.doxygen.nl/manual/commands.html) like `\brief`.
+> - Always put a `\brief`.
+> - Do not hesitate to use `\ref`.
+> - When using template (function/class) add a `\tparam` and explain what type is expected and what it's used for.
+
 For multi-line comments use:
 ```cpp
 /*! 
- * 
+ * \brief {description}
  */
 ```
 
 For single line comments:
 ```.cpp
-/*!          */
+/*! \brief {description}  */
 ```
 
-Use `\` to include [Doxygen commands](https://www.doxygen.nl/manual/commands.html) like `\brief`.
+If more than 3 functions/variables shares a common logic you can create a group like so:
+```{.cc}
+/*! \name {category name}
+ * \{
+ *
+ * {category description}
+ */
 
-Always put a `\brief`.
+/*! {description} */
+int attribute = 1;
+/*! {description} */
+void someMethod();
 
-## Enum, files, class and struct
+// ...
 
-Always document these using:
+/*! \} */
+```
+
+## Files
+
+You must comment each header files and should comment each source file with the following comment at the beginning of the file (on the first line, before any directive):
 ```cpp
-/*! \file OR \enum OR \class
- *  \brief
+/*! \file {file_name}
+ *  \brief {description}
+ */
+#pragma once
+// ...
+```
+
+Describe:
+- what is defined
+- how it works
+- the goal
+- where it can be used
+- how to use the implemented features with small code snippet.
+
+> [!TIP]
+> You can take a look at `settings_container.hh`
+
+## Enum
+
+Add these before an enum declaration:
+```cpp
+/*! \enum {name}
+ *  \brief {description}
  */
 ```
 
-Do not hesitate to put code snippet to explain how to use.
+> [!NOTE]
+> - Describe the goal/meaning of the enum and where it can be used.
+> - You are encouraged to comment enum member. If you do so, comments all enum members.
 
-If you comment an enum member comment also all other enum members.
+## Class, struct
+
+Add these before the declaration:
+```cpp
+/*! \class {name}
+ *  \brief {description}
+ */
+```
+
+Follow the same practices as with [files](#files).
+
+## Functions/methods
+
+A complete function comments looks like:
+```cpp
+/*!
+ * \brief {small description of is expected in input, what is outputted and briefly what it does}
+ *
+ * {advanced description with \ref and code snippet}
+ *
+ * \param[in]     {var_name} {description}
+ * \param[out]    {var_name} {description}
+ * \param[in out] {var_name} {description}
+ * \tparam        {template_name} {description}
+ *
+ * \throw         {exception_name} {description on when}
+ *
+ * \return        {description}
+ */
+```
+
+| Modifiers | Description |
+| --- | --- |
+| `in` | Used when the arguments is only read inside the function (ex: scalar values) |
+| `out` | Used when the function stores something in the variable (ex: pointers) |
+| `in out` | Used when the function reads and also writes to the variable (ex: inplace function) |
+
+> [!WARNING]
+> No need to comment getters and setters or any other function that does not have any logic.
+
+## Variables/attributes
+
+Prefer using single line comment
+

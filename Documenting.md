@@ -8,10 +8,18 @@ $ ./dev.py doc
 # Writing documentation
 
 ## General format:
-- Comments blocks are as follow:
+
+For multi-line comments use:
 ```cpp
 /*! 
  * 
  */
 ```
-- Use `\` to include [Doxygen commands](https://www.doxygen.nl/manual/commands.html) like `\brief`
+
+For single line comments:
+```.cpp
+/*!          */
+```
+
+- Use `\` to include [Doxygen commands](https://www.doxygen.nl/manual/commands.html) like `\brief`.
+- Always put a `\brief`.

@@ -12,7 +12,7 @@ $ ./dev.py doc
 > [!NOTE]
 > - Use `\` to include [Doxygen commands](https://www.doxygen.nl/manual/commands.html) like `\brief`.
 > - Always put a `\brief`.
-> - Do not hesitate to use `\ref`.
+> - Do not hesitate to use `\ref` (syntax: `\ref path "name visible in doxygen"` like `\ref holovibes::SettingsContainer::get "get"`).
 > - When using template (function/class) add a `\tparam` and explain what type is expected and what it's used for.
 
 For multi-line comments use:

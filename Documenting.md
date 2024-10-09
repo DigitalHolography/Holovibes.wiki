@@ -21,5 +21,19 @@ For single line comments:
 /*!          */
 ```
 
-- Use `\` to include [Doxygen commands](https://www.doxygen.nl/manual/commands.html) like `\brief`.
-- Always put a `\brief`.
+Use `\` to include [Doxygen commands](https://www.doxygen.nl/manual/commands.html) like `\brief`.
+
+Always put a `\brief`.
+
+## Enum, files, class and struct
+
+Always document these using:
+```cpp
+/*! \file OR \enum OR \class
+ *  \brief
+ */
+```
+
+Do not hesitate to put code snippet to explain how to use.
+
+If you comment an enum member comment also all other enum members.

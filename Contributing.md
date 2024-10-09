@@ -17,12 +17,7 @@ Adhere to the following coding standards to maintain code consistency:
    - Class members' name must end with a `_` (ex: `frame_size_`).
 - Ensure all header files have the extension `.hh`, source files `.cc`, and templated classes `.hxx`.
 - Getters, Setters and inlinable functions must be written in `*.hh` files.
-- Use Doxygen for comments (ex: `/* ! \brief This is an example */`) and document your code.
-
-To clang format the entiere project:
-```sh
-find . \( -name "*.hh" -o -name "*.hxx" -o -name "*.cc" -o -name "*.cuh" -o -name "*.cuhxx" -o -name "*.cu" \) -exec clang-format.exe -i {} \;
-```
+- Always [document](https://github.com/DigitalHolography/Holovibes/wiki/Documenting) your code !
 
 ## 2. Git convention
 

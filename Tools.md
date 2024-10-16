@@ -85,4 +85,7 @@ For example :
 ```py
 footer_exclude_path = ["root['compute_settings']['image_rendering']['space_transformation']"]
 ```
+> [!NOTE]
+> - Don't forget to remove it after testing
+
 

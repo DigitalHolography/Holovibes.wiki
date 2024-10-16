@@ -80,7 +80,7 @@ Where `json_name` and `holo_name` are the .json and .holo that the script will m
 
 ## ignore some footer's variable
 
-Sometimes, you might change some names in the footer (for example, changing 'FFT2' to 'ANGULARSP'), and so you don't want your test to crash on that. To do so, you can specify in the tests/holo.py file in the variable footer_exclude_path the path in the footer that you wan't to exclude for your testsuit.
+Sometimes, you might change some names in the footer (for example, changing 'FFT2' to 'ANGULARSP'), and so you don't want your test to crash on that. To do so, you can specify in the **tests/holo.py** file in the variable `footer_exclude_path` the path in the footer that you wan't to exclude for your testsuit.
 For example : 
 ```py
 footer_exclude_path = ["root['compute_settings']['image_rendering']['space_transformation']"]

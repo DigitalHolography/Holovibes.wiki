@@ -77,3 +77,12 @@ Then run this in the tests folder :
 Holovibes/tests>$ ./add_missing_compute_settings.py [json_name] [holo_name]
 ```
 Where `json_name` and `holo_name` are the .json and .holo that the script will modify. If you don't specify the names, it will modify all **holovibes.json** and all **ref.holo** recursively in the current folder and subfolders.
+
+## ignore some footer's variable
+
+Sometimes, you might change some names in the footer (for example, changing 'FFT2' to 'ANGULARSP'), and so you don't want your test to crash on that. To do so, you can specify in the tests/holo.py file in the variable footer_exclude_path the path in the footer that you wan't to exclude for your testsuit.
+For example : 
+```py
+footer_exclude_path = ["root['compute_settings']['image_rendering']['space_transformation']"]
+```
+

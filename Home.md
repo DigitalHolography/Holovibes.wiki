@@ -2,9 +2,9 @@
 
 Holovibes is designed for real-time computation of holograms from high-bitrate interferograms. It is developed using `C++/CUDA` and supports various cameras and file formats. This tutorial will guide you through the process of setting up your development environment, understanding the codebase, and contributing effectively to the project.
 
-# 3. Project Structure
+# 1. Project Structure
 
-## 3.1 File structure
+## 1.1 File structure
 
 - **build/**: Contains build-related files.
 - **Camera/**: Contains interface for using cameras. And specific implementation and configs file for each camera.
@@ -16,16 +16,16 @@ Holovibes is designed for real-time computation of holograms from high-bitrate i
 - **tests/**: Contains test cases.
 - **CHANGELOG.md**: Keep track of all user related changes (UI, features) for each version.
 
-## 3.2 Code interaction: UI and API
+## 1.2 Code interaction: UI and API
 
 The UI calls API functions and listens to a notifier using a subscriber/observer pattern to synchronize changes between different UIs.
 
 - **UI Calls API Functions**: The UI elements trigger actions and request data by calling corresponding API functions.
 - **Notifier and Subscriber**: The notifier mechanism is used to alert subscribers (UI components) about changes. This ensures that any update in the data or state is reflected across all UI components consistently. (Refer to [Updating the UI from the API](#63-updating-the-ui-from-the-api))
 
-# 6. Advanced Topics
+# 2. Advanced Topics
 
-## 6.2 Logging
+## 2.1 Logging
 
 We have 5 levels of log:
 - Trace (`LOG_TRACE`)
@@ -53,7 +53,7 @@ Format:
 [${log_level}] [${timestamp}] [${Thread ID}] ${logger_name} >> ${message}
 ```
 
-## 6.3 Assertions
+## 2.2 Assertions
 
 Usage:
 ```cpp
@@ -66,7 +66,7 @@ Format:
 [${log_level}] [${timestamp}] [${Thread ID}] ${logger_name} >> ${filename}:${line} ${message}
 ```
 
-## 6.4 Adding Elements to Front with QtCreator
+## 2.3 Adding Elements to Front with QtCreator
 
 - In _QtCreator_, load a `.ui` file
 - Add a widget and change its name in the right column.
@@ -77,7 +77,7 @@ Format:
 
 If you want to use a custom widget, you can change its class in the `.ui` file directly if it doesn't work in _QtCreator_.
 
-## 6.5 Updating the UI from the API
+## 2.4 Updating the UI from the API
 
 1. Create a new notifier in the API.
    - Choose a name that reflects the information being sent.
@@ -101,11 +101,11 @@ If you want to use a custom widget, you can change its class in the `.ui` file d
    ```
    - Implement the function that will be called when the notifier is triggered.
 
-# 9. Test
+# 3. Test
 
 The framework used is [PyTest](https://github.com/pytest-dev/pytest). Integration testing is done using the CLI mode of Holovibes.
 
-## 9.1 Add a test
+## 3.1 Add a test
 
 Create a folder with the name of your test in the `tests/data/` folder. Then put:
 - an optional `input.holo` (if you provide no input, the default one in the input folder will be chosen. You can provide different default inputs by making the name of the input match a part of your test name).
@@ -113,7 +113,7 @@ Create a folder with the name of your test in the `tests/data/` folder. Then put
 - an optional `holovibes.json` containing parameters.
 - an oprional `cli_argument.json` containing CLI arguments.
 
-## 9.2 Build Reference Outputs
+## 3.2 Build Reference Outputs
 
 At the root of a stable branch run:
 ```sh
@@ -122,7 +122,7 @@ At the root of a stable branch run:
 If no `test_name` is given, all refs will be built. It will generate a `ref.holo` or a `error.txt` and a `ref_time.txt` for each test.
 **CAREFULL** : this command should only be runned in a stable branch and for newly-added tests for which the behavior has been verified and validated by hand, or when the software's output has improved, and **if you know for sure that it's stable**.
 
-## 9.3 Run tests
+## 3.3 Run tests
 
 Build the project in Release or Debug mode.
 If you want all tests run:

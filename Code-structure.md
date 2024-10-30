@@ -15,7 +15,6 @@ There are drawn using modern OpenGL (Vao).
 | Class hierarchy | Description | Variables |
 | --- | --- | --- |
 | `Overlay` | Base class | `color_`: for the color of the overlay (both the fill and border color).<br/>`alpha_`: for the opacity of the border.<br/><br/> `zone_`: have a src point and a dst point (for `CircOverlay` the src point is the center).<br/>`translation_`: in OpenGL clip space [-1, 1] where (-1,-1) is the top left corner and (1,1) the bottom right one. Default at (0,0) the center.<br/>`scale_`: in the range [0,1].<br/><br/>In the end `zone_` will be converted to `translation_` and `scale_`. |
-
 | `RectOverlay` -> `Overlay` | an outlined rectangular overlay. | |
 | `FilledRectOverlay` -> `RectOverlay` | a filled rectangular overlay with borders. | `fill_alpha_`: the opacity of the background.|
 | `SquareOverlay` ->  `FilledRectOverlay` | a filled square overlay | |

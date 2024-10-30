@@ -14,7 +14,7 @@ There are drawn using modern OpenGL (Vao).
 
 | Class hierarchy | Description | Variables |
 | --- | --- | --- |
-| `Overlay` | Base class | - `color_`: for the color of the overlay (both the fill and border color). - `alpha_`: for the opacity of the border. |
+| `Overlay` | Base class | `color_`: for the color of the overlay (both the fill and border color).<br/>`alpha_`: for the opacity of the border. |
 
 - Add a new entry in the `KindOfOverlay` enum located in the `Overlay.hh` file.
 - Create a new class that inherits from:

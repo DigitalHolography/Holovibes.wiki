@@ -1,7 +1,9 @@
 # Overlays
 
-Overlays are UI elements rendered on top of displayed images. There is also some logic and controls associated with them.
-There are drawn using modern OpenGL (Vao).
+> [!NOTE]
+> Overlays are UI elements rendered on top of displayed images. There is also some logic and controls associated with them.
+>
+> There are drawn using modern OpenGL (Vao).
 
 ## List of overlays
 
@@ -14,15 +16,24 @@ There are drawn using modern OpenGL (Vao).
 
 | Class hierarchy | Description | Variables |
 | --- | --- | --- |
-| `Overlay` | Base class | `color_`: for the color of the overlay (both the fill and border color).<br/>`alpha_`: for the opacity of the border.<br/><br/> `zone_`: have a src point and a dst point (for `CircOverlay` the src point is the center).<br/>`translation_`: in OpenGL clip space [-1, 1] where (-1,-1) is the top left corner and (1,1) the bottom right one. Default at (0,0) the center.<br/>`scale_`: in the range [0,1].<br/><br/>In the end `zone_` will be converted to `translation_` and `scale_`. |
+| `Overlay` | Base class | `color_`: the fill and border color.<br/>`alpha_`: the opacity of the border.<br/><br/> `zone_`: have a src point and a dst point.<br/>`translation_`: in OpenGL clip space [-1, 1] where (-1,-1) is the top left corner and (1,1) the bottom right one. Default at (0,0) the center.<br/>`scale_`: in the range [0,1].<br/><br/>In the end `zone_` will be converted to `translation_` and `scale_`. |
 | `RectOverlay` -> `Overlay` | an outlined rectangular overlay. | |
 | `FilledRectOverlay` -> `RectOverlay` | a filled rectangular overlay with borders. | `fill_alpha_`: the opacity of the background.|
 | `SquareOverlay` ->  `FilledRectOverlay` | a filled square overlay | |
 | `CircOverlay` -> `Overlay` | an outlined circular overlay | `resolution_`: the number of line segments generated to approximate the circle shape.<br/>`radius_`: the radius of the circle.<br/>`zone_.src()`: the center of the circle|
-
 
 - Add a new entry in the `KindOfOverlay` enum located in the `Overlay.hh` file.
 - Create a new class that inherits from one of the class above.
 - In the constructor specify the properties of the overlay (`color_`, `alpha_`, ...).
 - If you want to move the overlay change the value of whether `zone_` or `translation_`/`scale_` in the `setBuffer` method.
 - In `overlay_manager.cc` create a new overload of the templated function `create_overlay`.
+
+## Use overlay
+
+```cpp
+// Display the overlay `OverlayKind`
+UserInterfaceDescriptor::instance().mainDisplay->getOverlayManager().create_overlay<gui::OverlayKind>();
+
+// Hide the overlay `OverlayKind`
+UserInterfaceDescriptor::instance().mainDisplay->getOverlayManager().disable_all(gui::OverlayKind);
+```

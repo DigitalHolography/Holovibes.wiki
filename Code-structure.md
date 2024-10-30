@@ -13,6 +13,7 @@ There are drawn using modern OpenGL (Vao).
 ## How to add a new overlay
 
 | Class hierarchy | Description | Variables |
+| --- | --- | --- |
 | `Overlay` | Base class | - `color_`: for the color of the overlay (both the fill and border color). - `alpha_`: for the opacity of the border. |
 
 - Add a new entry in the `KindOfOverlay` enum located in the `Overlay.hh` file.

@@ -15,7 +15,8 @@ Adhere to the following coding standards to maintain code consistency:
    - Class Members, Variables, Namespaces, Functions and Files must be named in **snake_case**.
    - Getters and setters must be named `get_${var}` and `set_${var}` respectivly.
    - Class members' name must end with a `_` (ex: `frame_size_`).
-- Ensure all header files have the extension `.hh`, source files `.cc`, and templated classes `.hxx`.
+- Ensure all header files have the extension `.hh`, source files `.cc`, and templated classes `.hxx`. Do not use `.cpp` or `.hpp`.
+- For CUDA files, ensure all header files have the extension `.cuh` and source files `.cu`. Do not use `.cuhxx` since it is not a conventionnal name.
 - Getters, Setters and inlinable functions must be written in `*.hh` files.
 - Always [document](https://github.com/DigitalHolography/Holovibes/wiki/Documenting) your code !
 

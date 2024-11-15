@@ -1,4 +1,4 @@
-# 1. Dev.py tools
+# Dev.py tools
 
 The script works like a makefile using goals to run.
 
@@ -14,13 +14,13 @@ The script works like a makefile using goals to run.
 
 You can run `./dev.py --help` for more options.
 
-# 2. Holo file inspector
+# Holo file inspector
 
 Allow to view the header and extract/change parameters inside a `.holo` file. The tools can be downloaded at [each releases](https://github.com/DigitalHolography/Holovibes/releases).
 
 The format of these files can be found [here](https://github.com/DigitalHolography/Holovibes/blob/dev/docs/Holo%20file%20format.md).
 
-# 3. Benchmarking
+# Benchmarking
 
 It's a way to compare the performance of different versions of the project. It's important to run it before creating a new release.
 Create the `[AppData]/Holovibe/[version]/benchmark` folder (if it doesn't exist), benchmarking csv will be saved in this folder. Then do a clean compile in debug mode and run
@@ -33,7 +33,7 @@ To compare two benchmark files use the [Benchmark viewer](https://github.com/Tit
 > [!IMPORTANT]
 > You are invited to improve the protocol, the benchmark informations gathering in the Information Worker and the BenchmarkViewer file.
 
-# 4. Holovibes Python scripts
+# Holovibes Python scripts
 
 > [!NOTE]
 > Requirements:

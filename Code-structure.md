@@ -1,3 +1,38 @@
+# Settings
+
+Each settings is a struct holding a single variable `value`. There are defined in `settings.hh` using a maccro. Usage:
+```cpp
+
+// Declare a new settings of type NewSetting that will hold a size_t
+DECLARE_SETTING(NewSetting, size_t);
+```
+
+These settings are then stored into a settings container (defined in `settings_container.hh`. There are two containers:
+- `RealtimeSettingsContainer`: store the real value of settings.
+- `DelayedSettingsContainer`: on creation store the value of settings and keep a cache of settings that should be applied later.
+
+Usage:
+- To create a new container pass a tuple of the initial values to the constructor and all the settings as template parameters.
+- To update settings in realtime, use @ref holovibes::RealtimeSettingsContainer::update_setting "update_setting".
+- To update settings with a delay, use @ref holovibes::DelayedSettingsContainer::update_setting "update_setting" and apply delayed updates with @ref holovibes::DelayedSettingsContainer::apply_updates "apply_updates".
+- To get the value of a setting, use @ref holovibes::SettingsContainer::get "get".
+- To check if a setting is in a container, use @ref holovibes::has_setting "has_setting" or @ref holovibes::has_setting_v "has_setting_v".
+Code example:
+
+```cpp
+// Create a RealtimeSettingsContainer
+RealtimeSettingsContainer settings<std::string, int, float>(std::make_tuple("Hello", 42, 3.14));
+
+// Update a setting in realtime
+settings.update_setting(42);
+
+// Get the value of a setting
+int value = settings.get<int>();
+
+// Check if a setting is in the container
+has_setting_v<int, settings> // returns true
+```
+
 # Overlays
 
 > [!NOTE]

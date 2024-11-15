@@ -1,4 +1,4 @@
-# 1. Initial setup
+# Initial setup
 
 1. **Install GIT** from [here](https://github.com/git-for-windows/git/releases/download/v2.43.0.windows.1/Git-2.43.0-64-bit.exe). And install CMake.
 2. **Install Visual Studio 2022** from [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&channel=Release&version=VS2022&source=VSLandingPage&cid=2030&passive=false).
@@ -28,7 +28,7 @@
    $ pip install conan && conan profile detect --force
    ```
 
-# 2. Building the project
+# Building the project
 
 > [!NOTE]
 > All commands (except cpack) must be run at the root of the project:
@@ -41,7 +41,7 @@
 | Running | `./dev.py run` | |
 | Create an Installer (you must be in build/bin) | `cpack` | |
 
-# 3. Troubleshooting
+# Troubleshooting
 
 - 2021-10-04: If you encounter the issue `clang_rt.asan_dbg_dynamic-x86_64.dll: cannot open shared object file: No such file or directory`. You have to find the file and put it in your PATH or copy it into the build directory for it to work
 - 2021-12-03: If `./dev.py` tells you that it cannot find conan or cmake. Please check if it's in your PATH.

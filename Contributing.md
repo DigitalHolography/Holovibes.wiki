@@ -1,6 +1,6 @@
 # Coding standards
 
-## 1. Code format and style
+## Code format and style
 
 On Visual Studio Code you can install the extension `Clang-format` and enable `Format On Save` in preferences.
 
@@ -20,7 +20,7 @@ Adhere to the following coding standards to maintain code consistency:
 - Getters, Setters and inlinable functions must be written in `*.hh` files.
 - Always [document](https://github.com/DigitalHolography/Holovibes/wiki/Documenting) your code !
 
-## 2. Git convention
+## Git convention
 
 - Branch `master` is only used for stable releases.
 - Branch `dev` is only used for merged features.

@@ -8,29 +8,38 @@ DECLARE_SETTING(NewSetting, size_t);
 ```
 
 These settings are then stored into a settings container (defined in `settings_container.hh`. There are two containers:
-- `RealtimeSettingsContainer`: store the real value of settings.
-- `DelayedSettingsContainer`: on creation store the value of settings and keep a cache of settings that should be applied later.
+- `RealtimeSettingsContainer`: used to store settings that will be updated immediatly (for realtime).
+- `DelayedSettingsContainer`: used to store initial settings value and keep track of what should be updated. The modification are delayed (for pipe refresh).
 
 Usage:
-- To create a new container pass a tuple of the initial values to the constructor and all the settings as template parameters.
-- To update settings in realtime, use @ref holovibes::RealtimeSettingsContainer::update_setting "update_setting".
-- To update settings with a delay, use @ref holovibes::DelayedSettingsContainer::update_setting "update_setting" and apply delayed updates with @ref holovibes::DelayedSettingsContainer::apply_updates "apply_updates".
-- To get the value of a setting, use @ref holovibes::SettingsContainer::get "get".
-- To check if a setting is in a container, use @ref holovibes::has_setting "has_setting" or @ref holovibes::has_setting_v "has_setting_v".
+- To create a new container pass a `std::tuple` of the initial values to the constructor and all the settings as template parameters (remember a setting is a type).
+- To update settings in realtime, use `RealtimeSettingsContainer::update_setting`.
+- To update settings with a delay, use `DelayedSettingsContainer::update_setting` and apply delayed updates with `DelayedSettingsContainer::apply_updates`.
+- To get the value of a setting, use `SettingsContainer::get`.
+- To check if a setting is in a container, use the trait `has_setting` or `holovibes::has_setting_v`.
 Code example:
 
 ```cpp
 // Create a RealtimeSettingsContainer
-RealtimeSettingsContainer settings<std::string, int, float>(std::make_tuple("Hello", 42, 3.14));
+RealtimeSettingsContainer settings<std::string, int, float>(std::make_tuple("Hello", 12, 3.14));
 
-// Update a setting in realtime
 settings.update_setting(42);
-
-// Get the value of a setting
-int value = settings.get<int>();
+settings.get<int>(); // 42
 
 // Check if a setting is in the container
 has_setting_v<int, settings> // returns true
+has_setting<int, settings>::value == has_setting_v<int, settings>; // True
+
+// Create a DelayedSettingsContainer
+DelayedSettingsContainer delayed_settings<std::string, int, float>(std::make_tuple("Hello", 12, 3.14));
+
+delayed_settings.update_setting(42);
+delayed_settings.get<int>(); // 12
+
+has_setting_v<int, delayed_settings> // returns true
+
+delayed_settings.apply_updates();
+delayed_settings.get<int>(); // 42
 ```
 
 # Overlays

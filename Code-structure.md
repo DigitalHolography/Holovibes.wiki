@@ -2,26 +2,28 @@
 
 Each settings is a struct holding a single variable `value`. There are defined in `settings.hh` using a maccro. Usage:
 ```cpp
-
 // Declare a new settings of type NewSetting that will hold a size_t
 DECLARE_SETTING(NewSetting, size_t);
 ```
 
+## Settings container
+
 These settings are then stored into a settings container (defined in `settings_container.hh`. There are two containers:
-- `RealtimeSettingsContainer`: used to store settings that will be updated immediatly (for realtime).
+- `RealtimeSettingsContainer`: used to store settings that will be updated immediately (for real time).
 - `DelayedSettingsContainer`: used to store initial settings value and keep track of what should be updated. The modification are delayed (for pipe refresh).
 
 Usage:
-- To create a new container pass a `std::tuple` of the initial values to the constructor and all the settings as template parameters (remember a setting is a type).
-- To update settings in realtime, use `RealtimeSettingsContainer::update_setting`.
+- To create a new container pass a `std::tuple` of the initial values to the constructor and all the settings as template parameters (remember a setting is a type). It's recommended to declare the list of type as a maccro (see `icompute.hh`).
+- To update settings in real time, use `RealtimeSettingsContainer::update_setting`.
 - To update settings with a delay, use `DelayedSettingsContainer::update_setting` and apply delayed updates with `DelayedSettingsContainer::apply_updates`.
 - To get the value of a setting, use `SettingsContainer::get`.
 - To check if a setting is in a container, use the trait `has_setting` or `holovibes::has_setting_v`.
+
 Code example:
 
 ```cpp
 // Create a RealtimeSettingsContainer
-RealtimeSettingsContainer settings<std::string, int, float>(std::make_tuple("Hello", 12, 3.14));
+RealtimeSettingsContainer settings<std::string, int, float>(std::make_tuple("Hello", 9, 3.14));
 
 settings.update_setting(42);
 settings.get<int>(); // 42
@@ -31,16 +33,35 @@ has_setting_v<int, settings> // returns true
 has_setting<int, settings>::value == has_setting_v<int, settings>; // True
 
 // Create a DelayedSettingsContainer
-DelayedSettingsContainer delayed_settings<std::string, int, float>(std::make_tuple("Hello", 12, 3.14));
+DelayedSettingsContainer delayed_settings<std::string, int, float>(std::make_tuple("Hello", 9, 3.14));
 
 delayed_settings.update_setting(42);
-delayed_settings.get<int>(); // 12
+delayed_settings.get<int>(); // 9
 
 has_setting_v<int, delayed_settings> // returns true
 
 delayed_settings.apply_updates();
 delayed_settings.get<int>(); // 42
 ```
+
+## Location
+
+All settings are stored in a `RealtimeSettingsContainer` inside `holovibes.hh`. Default values are given to them in the ctor.
+
+The pipe stores some of these settings in three containers (defined in `icompute.hh`):
+- `realtime_settings_`: stores settings that don't need a refresh of the pipe
+- `pipe_refresh_settings_`: stores settings that are updated solely on pipe refresh (like space transform, add/remove a computation step, allocate/deallocate a buffer).
+- `onrestart_settings_`: stores settings that need a restart of the pipe to be applied (like the record queue location or the output buffer size).
+
+Other computation steps (Analysis, Post process, Rendering, ...) also have containers.
+
+## Access (get, set)
+
+- If you are in the pipe (`pipe.cc` or other computation step) to get the value of a setting you **MUST** call `this->setting<T>()` and you **MUST** never call `this->update_setting(T value)` nor `api::get_xxx` and `api::set_xxx`.
+- In all other places you **MUST** call the appropriate function of the API (`api::get_xxx` and `api::set_xxx`).
+- You **MUST** never modify settings in `holovibes` nor call `GET_SETTING`, `UPDATE_SETTING` and `SET_SETTING` (these maccros get and set settings in `holovibes`). There are only used in `API.hxx` and in `all_struct.cc`.
+
+When a setting `T` is updated in the API, this will call `Holovibes::update_setting` then if `ICompute` has `T` call `ICompute::update_setting(T)`, then call `update_setting` for each computation step if they contain `T`.
 
 # Overlays
 

@@ -2,6 +2,12 @@
 
 It's where all computation are done.
 
+# Request system
+
+Some logic must be done only once (like initialization of a step, allocation/deallocation of buffers). Instead of destroying the pipe, set settings and recreate the pipe, we put in place the request system.
+
+All possible request are declared in the enum `Setting` inside `icompute.hh` you can access them using `ICS::your_request`. `ICS` stand for ICompute Settings.
+
 # Settings
 
 Each settings is a struct holding a single variable `value`. There are defined in `settings.hh` using a maccro. Usage:
@@ -63,7 +69,7 @@ Other computation steps (Analysis, Post process, Rendering, ...) also have conta
 
 - If you are in the pipe (`pipe.cc` or other computation step) to get the value of a setting you **MUST** call `this->setting<T>()` and you **MUST** never call `this->update_setting(T value)` nor `api::get_xxx` and `api::set_xxx`.
 - In all other places you **MUST** call the appropriate function of the API (`api::get_xxx` and `api::set_xxx`).
-- You **MUST** never modify settings in `holovibes` nor call `GET_SETTING`, `UPDATE_SETTING` and `SET_SETTING` (these maccros get and set settings in `holovibes`) except if you are in `API.hxx` and in `all_struct.cc`.
+- You **MUST** never modify directly settings stored in `holovibes` nor call `GET_SETTING`, `UPDATE_SETTING` and `SET_SETTING` (these maccros get and set settings stored in `holovibes`) except if you are in `API.hxx` and in `all_struct.cc`.
 
 When a setting `T` is updated in the API, this will call `Holovibes::update_setting` then if `ICompute` has `T` call `ICompute::update_setting(T)`, then call `update_setting` for each computation step if they contain `T`.
 

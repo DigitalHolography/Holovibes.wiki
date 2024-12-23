@@ -189,3 +189,46 @@ Other computation steps (Analysis, Post process, Rendering, ...) also have conta
 - You **MUST** never modify directly settings stored in `holovibes` nor call `GET_SETTING`, `UPDATE_SETTING` and `SET_SETTING` (these macros get and set settings stored in `holovibes`) except if you are in `API.hxx` and in `all_struct.cc`.
 
 When a setting `T` is updated in the API, this will call `Holovibes::update_setting` then if `ICompute` has `T` call `ICompute::update_setting(T)`, then call `update_setting` for each computation step if they contain `T`.
+
+# Tools
+
+## Logging
+
+We have 5 levels of log:
+- Trace (`LOG_TRACE`)
+- Debug (`LOG_DEBUG`)
+- Infos (`LOG_INFO`)
+- Warnings (`LOG_WARN`)
+- Errors (`LOG_ERROR`)
+
+And 7 loggers that log on std::cerr and in a log file in appdata:
+- main
+- setup
+- cuda
+- information_worker
+- record_worker
+- compute_worker
+- frame_read_worker
+
+Usage:
+```cpp
+LOG_ERROR(logger_name, formated_string [,args]);
+```
+
+Format:
+```
+[${log_level}] [${timestamp}] [${Thread ID}] ${logger_name} >> ${message}
+```
+
+## Assertions
+
+Usage:
+```cpp
+CHECK(condition)
+CHECK(condition, formated_string [,args]); // Up to 14 varags
+```
+
+Format:
+```
+[${log_level}] [${timestamp}] [${Thread ID}] ${logger_name} >> ${filename}:${line} ${message}
+```

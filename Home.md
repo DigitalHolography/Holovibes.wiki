@@ -2,6 +2,15 @@
 
 Holovibes is designed for real-time computation of holograms from high-bitrate interferograms. It is developed using `C++/CUDA` and supports various cameras and file formats. This tutorial will guide you through the process of setting up your development environment, understanding the codebase, and contributing effectively to the project.
 
+# Summary
+
+- [How to build and setup ?](https://github.com/DigitalHolography/Holovibes/wiki/Setup)
+- [Contributing, code standards and releases](https://github.com/DigitalHolography/Holovibes/wiki/Contributing)
+- [How to add and use documentation](https://github.com/DigitalHolography/Holovibes/wiki/Documenting)
+- [Useful tools](https://github.com/DigitalHolography/Holovibes/wiki/Tools)
+- [Backend internal structure](https://github.com/DigitalHolography/Holovibes/wiki/Code-structure)
+- [UI internal structure](https://github.com/DigitalHolography/Holovibes/wiki/UI-Code-structure)
+
 # 1. Project Structure
 
 ## 1.1 File structure
@@ -15,13 +24,6 @@ Holovibes is designed for real-time computation of holograms from high-bitrate i
 - **Preset**: Contains different parameters preset for holovibes stored as `.json` files.
 - **tests/**: Contains test cases.
 - **CHANGELOG.md**: Keep track of all user related changes (UI, features) for each version.
-
-## 1.2 Code interaction: UI and API
-
-The UI calls API functions and listens to a notifier using a subscriber/observer pattern to synchronize changes between different UIs.
-
-- **UI Calls API Functions**: The UI elements trigger actions and request data by calling corresponding API functions.
-- **Notifier and Subscriber**: The notifier mechanism is used to alert subscribers (UI components) about changes. This ensures that any update in the data or state is reflected across all UI components consistently. (Refer to [Updating the UI from the API](#63-updating-the-ui-from-the-api))
 
 # 2. Advanced Topics
 
@@ -65,41 +67,6 @@ Format:
 ```
 [${log_level}] [${timestamp}] [${Thread ID}] ${logger_name} >> ${filename}:${line} ${message}
 ```
-
-## 2.3 Adding Elements to Front with QtCreator
-
-- In _QtCreator_, load a `.ui` file
-- Add a widget and change its name in the right column.
-- Open as plain text the `.ui` file and add in the `<slots>` element at the end of the file a slot with the prototype of the function (ex: `<slot>functionName(args)</slot>`).
-- Add a new slot in _QtCreator_ cliking on the green '+' on the middle.
-- Fill the 4 columns with the name of your function in the last column.
-- Add the prototype in `MainWindow.hh` and implement it in `MainWindow.cc`.
-
-If you want to use a custom widget, you can change its class in the `.ui` file directly if it doesn't work in _QtCreator_.
-
-## 2.4 Updating the UI from the API
-
-1. Create a new notifier in the API.
-   - Choose a name that reflects the information being sent.
-   - Choose a type for the information sent.
-      - You must send at least one argument. If you don't need to send any information, use a boolean.
-      - If you want to send multiple arguments, either use a struct or a tuple.
-
-   ```cpp
-   NotifierManager::notify<type>("notifier_name", data);
-   ```
-2. Create a new subscriber in the UI.
-   - Add it in the constructor.
-   ```cpp
-   // In the .hh
-   void on_notifier_name(const type& data);
-   Subscriber<type> notifier_name_subscriber;
-   // In the .cc
-   Class::Constructor()
-      : notifier_name_subscriber("notifier_name",
-         std::bind(&Class::on_notifier_name, this, std::placeholders::_1))
-   ```
-   - Implement the function that will be called when the notifier is triggered.
 
 # 3. Test
 

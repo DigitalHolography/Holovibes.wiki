@@ -1,29 +1,25 @@
 # Initial setup
 
-1. **Install GIT** from [here](https://github.com/git-for-windows/git/releases/download/v2.43.0.windows.1/Git-2.43.0-64-bit.exe). And install CMake.
-2. **Install Visual Studio 2022** from [here](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&channel=Release&version=VS2022&source=VSLandingPage&cid=2030&passive=false).
-   - The minimum requirements in _Components_ (installable from Visual Studio installer) are the following:
+1. [Install GIT](https://github.com/git-for-windows/git/releases/download/v2.43.0.windows.1/Git-2.43.0-64-bit.exe) and CMake.
+2. [Install Visual Studio 2022](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&channel=Release&version=VS2022&source=VSLandingPage&cid=2030&passive=false) with the following components (installable from Visual Studio installer):
+   - In the _Components_ tab:
       - Desktop applications in C++
-
-   - The minimum requirements in _Individual Components_ (installable from Visual Studio installer) are the following:
+   - In the _Individual Components_ tab:
       - C++ AddressSanitizer
       - MSVC vXXX - VS XXXX C++ x64/x86 build tools (Latest)
       - MSVC vXXX - VS XXXX C++ Spectre-mitigated Libs (Latest)
-3. **Install CUDA 12.6** from [here](https://developer.download.nvidia.com/compute/cuda/12.6.1/local_installers/cuda_12.6.1_560.94_windows.exe)
+3. [Install CUDA 12.6](https://developer.download.nvidia.com/compute/cuda/12.6.1/local_installers/cuda_12.6.1_560.94_windows.exe)
 
-4. **Add Paths to PATH Environment Variables**:
+4. **Add to your PATH Environment Variables**:
    - `C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin`
-   - **Depending on your VS version (commonly *Community*):**
-      - `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\bin\Hostx64\x64`
-      - `C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\bin\Hostx64\x86`
-      **OR**
-      - `C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.39.33519\bin\Hostx64\x64`
-      - `C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.39.33519\bin\Hostx64\x86`
+   - **Change `{Channel}` (Community or Professional) and `{Version}` (14.XX.XXXXX):**
+      - `C:\Program Files\Microsoft Visual Studio\2022\{Channel}\VC\Tools\MSVC\{Version}\bin\Hostx64\x64`
+      - `C:\Program Files\Microsoft Visual Studio\2022\{Channel}\VC\Tools\MSVC\{Version}\bin\Hostx64\x86`
    - `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.6\bin`
 5. **Reboot your PC**.
-6. **Install Python 3.8.10** from [here](https://www.python.org/ftp/python/3.8.10/python-3.8.10-amd64.exe). Ensure to tick `Add Python 3.8 to PATH`.
-7. **Install NSIS** from [here](https://sourceforge.net/projects/nsis/files/NSIS%203/3.09/nsis-3.09-setup.exe/download?use_mirror=netcologne&download=).
-8. **Install Conan 2.7.0**:
+6. [Install Python 3.8.10](https://www.python.org/ftp/python/3.8.10/python-3.8.10-amd64.exe). Ensure to tick `Add Python 3.8 to PATH`.
+7. [Install NSIS](https://sourceforge.net/projects/nsis/files/NSIS%203/3.09/nsis-3.09-setup.exe/download?use_mirror=netcologne&download=).
+8. **Install and setup Conan 2.7.0**:
    ```sh
    $ pip install conan && conan profile detect --force
    ```
@@ -35,19 +31,19 @@
 
 | Action | Simple command | Complete command |
 | --- | --- | --- |
-| Install Dependencies (once) | `./dev.py install` | `conan install . --build missing --settings compiler.cppstd=20 --settings build_type=Release` |
-| Configure CMake | `./dev.py cmake` | `build\generators\conanbuild.bat && cmake --preset conan-release` |
+| Install dependencies (once) | `./dev.py install` | `conan install . --build missing --settings compiler.cppstd=20 --settings build_type=Release` |
+| Configure CMake (when adding/deleting files) | `./dev.py cmake` | `build\generators\conanbuild.bat && cmake --preset conan-release` |
 | Building | `./dev.py build` | `build\generators\conanbuild.bat && cmake --build --preset conan-release` |
-| Running | `./dev.py run` | |
-| Create an Installer (you must be in build/bin) | `cpack` | |
+| Running | `./dev.py run` | `./build/bin/Holovibes.exe` |
+| Create an Installer (you must be in `build/bin`) | `cpack` | |
 
 # Troubleshooting
 
-- 2021-10-04: If you encounter the issue `clang_rt.asan_dbg_dynamic-x86_64.dll: cannot open shared object file: No such file or directory`. You have to find the file and put it in your PATH or copy it into the build directory for it to work
-- 2021-12-03: If `./dev.py` tells you that it cannot find conan or cmake. Please check if it's in your PATH.
-- 2021-12-05: If conan tells you that the `XXX/system` package needs to be installed. Please install the package `XXX` manually on your system
-- 2021-12-22: For some reason if you put a real function name like `OutputHoloFile::export_compute_settings()` in a log statement to be printed the program may segfault with an 0x5 SEH exception.
-- If the app crashes after launch, try removing the app settings from `C:\Users\[user]\AppData\Roaming\Holovibes\[version]\*`.
+- If you encounter the issue `clang_rt.asan_dbg_dynamic-x86_64.dll: cannot open shared object file: No such file or directory`. You have to find the file and put it in your PATH or copy it into the build directory for it to work
+- If `./dev.py` tells you that it cannot find conan or cmake. Please check if it's in your PATH.
+- If conan tells you that the `XXX/system` package needs to be installed. Please install the package `XXX` manually on your system
+- For some reason if you put a real function name like `OutputHoloFile::export_compute_settings()` in a log statement to be printed the program may segfault with an 0x5 SEH exception.
+- If the app crashes after launch, try removing app settings located at `%APPDATA%/Holovibes/[version]/*`.
 - If the app crashes and tells you that camera configs where not found in the AppData, you can (or):
    - Install the release matching your current version and launch it (it will setup the folder in AppData)
    - Copy the `Camera/configs` folder and paste its content (except the bfml folder) into `%APPDATA%/Holovibes/[version]/cameras_config`

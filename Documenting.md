@@ -1,6 +1,6 @@
 We use [Doxygen](https://doxygen.nl/index.html) to generate documentation.
 
-To compile the documentation and open it in your default browser, you just need to run (after installing doxygen):
+To compile the documentation and open it in your default browser, run (after installing doxygen):
 ```sh
 $ ./dev.py doc
 ```
@@ -10,6 +10,7 @@ $ ./dev.py doc
 ## General format:
 
 > [!NOTE]
+> - Start comments with `/*!` and close with `*/`.
 > - Use `\` to include [Doxygen commands](https://www.doxygen.nl/manual/commands.html) like `\brief`.
 > - Always put a `\brief`.
 > - Do not hesitate to use `\ref` (syntax: `\ref path "name visible in doxygen"` like `\ref holovibes::SettingsContainer::get "get"`).
@@ -23,7 +24,7 @@ For multi-line comments use:
 ```
 
 For single line comments:
-```.cpp
+```cpp
 /*! \brief {description}  */
 ```
 
@@ -47,7 +48,7 @@ void someMethod();
 
 ## Files
 
-You must comment each header files and should comment each source file with the following comment at the beginning of the file (on the first line, before any directive):
+You must comment each header files and can comment each source file with the following comment at the beginning of the file (on the first line, before any directive):
 ```cpp
 /*! \file {file_name}
  *  \brief {description}

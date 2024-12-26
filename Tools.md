@@ -1,16 +1,26 @@
 # Dev.py tools
 
-The script works like a makefile using goals to run.
+The script works like a makefile using goals to run. Multiple goals can be specified like `./dev.py cmake build run`
 
 | Goal | Description |
 | --- | --- |
 | `install` | install the c++ packages needed by the project and put all the cmake files to find the packages in the build dir. |
 | `cmake`|  cmake configure step and reconfigure step (will run conan if no build dir is found). |
 | `build` | using the generator chosen during previous step (will run cmake if no build dir is found). |
+| `release {bump-type}` | `bump-type` is `major`, `minor` or `patch`. It will update version in different locations (CMakelist, header, ...). |
 | `run` | run the latest generated executable. |
 | `pytest` | run integration tests using pytest. |
-| `build_ref` | build reference outputs for integration tests (run it only **if you know for sure that it's stable**.) |
+| `build_ref` | build reference outputs for integration tests (run it only **if you know for sure that it's stable**). |
 | `clean` | remove the build folder and the generated outputs of the integration tests. |
+| `doc` | build Doxygen documentation and open it in your browser (you need to have Doxygen installed). |
+
+There is some options available:
+
+| Options | Description |
+| --- | --- |
+| `-b {mode}` | change the build target to `mode` can be `Release, release, R, r` or `Debug, debug, D, d`. Default to `debug`. |
+| `-v` | activate verbose mode, disabled by default. |
+| `-i {path}` | changes the path where CMake will store compiled objects and makefile. Default to `./build/generator/`. |
 
 You can run `./dev.py --help` for more options.
 

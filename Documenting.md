@@ -118,10 +118,20 @@ A complete function comments looks like:
 | `in out` | Used when the function reads and also writes to the variable (ex: inplace function) |
 
 > [!WARNING]
-> - No need to comment getters and setters or any other function that does not have any logic.
-> - Prefer commenting functions in the header.
+> - Prefer commenting functions in the header except for functions exposed only inside a translation unit.
 
 ## Variables/attributes
 
 Prefer using single line comment
 
+# Github wiki
+
+Please update the wiki to reflect your changes and don't hesitate to create new pages if you think something is missing.
+
+Pay more attention to:
+- In the setup page always put the latest version of software you use.
+- Update Code structure and UI code structure if: you wake significant changes to a documented system, add a new one or if you think something is missing.
+
+> [!WARNING]
+> - Be concise and direct, the wiki is made to be read quickly and get a general yet detailed understanding.
+> - There is never too much documentation.

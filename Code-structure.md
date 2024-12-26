@@ -5,20 +5,21 @@ It's the back-end interface used by the UI and the back.
 ## Overview
 
 The definition of the API is split into multiple modules. The main API is a singleton with sub-modules as members. Modules are:
-| Module | Responsible for |
-| --- | --- |
-| `composite` | RGB and HSV composite mode and all their settings |
-| `compute` | image type, computation mode and start/stop of computation. |
-| `contrast` | contrast, log and reticle display. |
-| `filter2d` | filter 2D |
-| `global_pp` | global post processing computation: registration, renormalization and convolution. |
-| `information` | credits, benchmark mode, boundary, documentation URL and information display. |
-| `input` | camera, file loading and the input queue. |
-| `record` | start and stop record, record mode, record file, chart record and record queue. | 
-| `transform` | space (ST) and time transformation (TT) algorithm: batch size, time stride, TT size, ST algorithm, TT algotirhm, lambda, z distance, frequencies/eigen values ranges, fft shift, unwrapping 2d and cuts output buffer. |
-| `view` | load/unload computation of views (raw, filter 2D, cuts, lens, chart). Display rate. |
-| `window_pp` | per window post processing: flip, rotation, accumulation level and bitshift. |
-| `settings` | load/save compute settings as json. |
+
+| Module        | Responsible for                                                                                                                                                                                                        |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `composite`   | RGB and HSV composite mode and all their settings                                                                                                                                                                      |
+| `compute`     | image type, computation mode and start/stop of computation.                                                                                                                                                            |
+| `contrast`    | contrast, log and reticle display.                                                                                                                                                                                     |
+| `filter2d`    | filter 2D                                                                                                                                                                                                              |
+| `global_pp`   | global post processing computation: registration, renormalization and convolution.                                                                                                                                     |
+| `information` | credits, benchmark mode, boundary, documentation URL and information display.                                                                                                                                          |
+| `input`       | camera, file loading and the input queue.                                                                                                                                                                              |
+| `record`      | start and stop record, record mode, record file, chart record and record queue.                                                                                                                                        |
+| `transform`   | space (ST) and time transformation (TT) algorithm: batch size, time stride, TT size, ST algorithm, TT algotirhm, lambda, z distance, frequencies/eigen values ranges, fft shift, unwrapping 2d and cuts output buffer. |
+| `view`        | load/unload computation of views (raw, filter 2D, cuts, lens, chart). Display rate.                                                                                                                                    |
+| `window_pp`   | per window post processing: flip, rotation, accumulation level and bitshift.                                                                                                                                           |
+| `settings`    | load/save compute settings as json.                                                                                                                                                                                    |
 
 API functions can be called at any moment. For some the behavior may differ whether computation as started or not.
 For example for `set_batch_size`:

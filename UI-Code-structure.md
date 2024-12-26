@@ -1,18 +1,49 @@
-# Introduction
+The UI is created with Qt and OpenGL and styled with CSS.
+Qt is used for windows (layouts, button, field) while OpenGL is used to display images (raw, hologram, filter 2D, lens) and overlays.
 
-The UI is created with Qt. Layouts are saved in `.ui` files located at `./Holovibes/assets/ui/`. They are four `.ui` files:
-- `mainwindow.ui`: global behavior are implemented in `MainWindow.cc/hh` and panel specific features are implemented in separate files. (Ex: view panel logics are implemented in `view_panel.cc/hh`).
-- `lightui.ui`: more user friendly UI implemented in `Lightui.cc/hh`.
-- `advancedsettingswindow.ui`: Not all settings are in the Mainindow some are only accessible in this window. Implemented in `AdvancedSettingsWindow.cc/hh`
-- `plotwindow.ui`: chart plotting. Implemented in `PlotWindow.cc/hh`.
+# File structure
 
-Styles are done with CSS. The main stylesheet is located at `./Holovibes/assets/style/`.
+## Code
+
+`gui/`:
+- `GUI`: common UI behavior: close windows, open windows, open light ui, browse file.
+- `other/`: defines custom QWidget used in `.ui` and some utility classes.
+- `selections/`: overlays base folder.
+	- `interfaces/`: base overlay class for rectangular overlay, circular one, filled one.
+	- `overlays/`: overlay specialization for zoom, registration, reticle, ...
+- `windows/`:
+	- `panels/`: implementation of each panel: import, export, view, ...
+	- `*`: window implementation
+
+## Assets
+
+`Holovibes/assets/`:
+- `icons/`: for the executable and ps1.
+- `shaders/`: OpenGL fragment and vertex shaders.
+- `style/`
+	- `style.css`: the main style sheet.
+- `ui/`: window layouts
+	- `mainwindow.ui`: global behavior are implemented in `MainWindow.cc/hh` and panel specific features are implemented in separate files. (Ex: view panel UI logic is implemented in `view_panel.cc/hh`).
+	- `lightui.ui`: more user friendly UI implemented in `Lightui.cc/hh`.
+	- `advancedsettingswindow.ui`: Not all settings are in the main window some are only accessible in this window. Implemented in `AdvancedSettingsWindow.cc/hh`
+	- `plotwindow.ui`: chart plotting. Implemented in `PlotWindow.cc/hh`.
 
 # Logic
 
-The UI calls API functions to trigger specific actions or request a value. Most of API functions have a `ApiCode` as return value. Depending on this value, the UI will be refreshed.
+UI calls API functions to trigger specific actions or request a value. Most of API functions have a `ApiCode` as return value. Depending on this value, the UI will be refreshed.
 
-# Adding Elements to Front with QtCreator
+Window handling and common UI behavior is handled inside `GUI.hh`. It's a kind of API for the UI.
+
+UI global values are stored inside `user_interface_descriptor.hh`.
+
+## Main window and panel
+
+All of them have common functions:
+- `on_notify()`: the UI updates his fields with the latest value inside the API.
+- `load_gui()`: called at startup, used to load user settings.
+- `save_gui()`: called on closing, used to save user settings
+
+# Adding elements with QtCreator
 
 - In **QtCreator**, load a `.ui` file
 - Add a widget and change its name in the right column.
@@ -33,9 +64,10 @@ If you want to use a custom widget, you can change its class in the `.ui` file d
 ## List of overlays
 
 - Zoom: select an area with your mouse on the main display (XY view) by clicking left and then drag to select the zone (a green overlay will appear). Click right to return to default zoom.
-- For the 3D cuts: press Space on the main display and move your mouse where you want, a red cross overlay will follow your mouse (the will automatically set the `X` and `Y` settings). Press Space again to fix the position. On the slice (YZ and XZ windows) a rectangular red overlay show on which frequency the calculus are made (it's the `Z` setting). You can press Space you move the rectangle and Space again to fix its position.
+- For the 3D cuts: press Space on the main display and move your mouse where you want, a red cross overlay will follow your mouse (this will automatically set the `X` and `Y` settings). Press Space again to fix the position. On the slice (YZ and XZ windows) a rectangular red overlay show on which frequency the calculus are made (it's the `Z` setting). You can press Space you move the rectangle and Space again to fix its position.
 - Charts: When in charts recording mode you can select two zones, the signal zone and the noise one. These overlays work the same as the Zoom one
 - Reticle: When clicking on display reticle a red outlined square overlay will appear.
+- Registration: when enabling registration a circle will appear indicating the size of the registration mask.
 
 ## How to add a new overlay
 
@@ -51,7 +83,7 @@ If you want to use a custom widget, you can change its class in the `.ui` file d
 - Create a new class that inherits from one of the class above.
 - In the constructor specify the properties of the overlay (`color_`, `alpha_`, ...).
 - If you want to move the overlay change the value of whether `zone_` or `translation_`/`scale_` in the `setBuffer` method.
-- In `overlay_manager.cc` create a new overload of the templated function `create_overlay`.
+- Add a case statement inside `OverlayManager::create_overlay()`.
 
 ## Use overlay
 

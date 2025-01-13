@@ -1,4 +1,4 @@
-Holovibes supports unit and fonctional testing.
+Holovibes supports unit and functional testing.
 
 # Unit testing
 
@@ -6,11 +6,12 @@ The framework used is [Gtest](https://google.github.io/googletest/).
 
 ## Add a test
 
-Create a new files inside `Holovibes/tests/`.
+Create a new file inside `Holovibes/tests/`.
 
 Here a small example:
 ```cpp
 #include "gtest/gtest.h"
+#include "test_disable_log.hh" // Disable logging to avoid messing up with gtest
 
 TEST(BasicTest, MoreThanSimpleTestExample)
 {
@@ -18,6 +19,8 @@ TEST(BasicTest, MoreThanSimpleTestExample)
     ASSERT_NE(0, 1);
 }
 ```
+
+Don't forget to add the path of your test file inside `Holovibes/tests/CMakLists.txt` in the `UNIT_TEST_SOURCES`.
 
 >[!NOTE]
 > - If you want to create an utility header you can create it under `Holovibes/tests/includes/`.
@@ -30,7 +33,7 @@ Simply run
 ./dev.py test
 ```
 
-# Fonctional testing
+# Functional testing
 
 The framework used is [PyTest](https://github.com/pytest-dev/pytest). Integration testing is done using the CLI mode of Holovibes.
 
@@ -56,11 +59,11 @@ If no `test_name` is given, all refs will be built. It will generate a `ref.holo
 Build the project in Release or Debug mode.
 If you want all tests run:
 ```sh
-$ python -m pytest -v
+python -m pytest -v
 ```
 OR
 ```sh
-$ ./dev.py build pytest
+./dev.py build pytest
 ```
 
 If you want to run one or specific tests run:

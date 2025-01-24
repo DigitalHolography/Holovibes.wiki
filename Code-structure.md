@@ -233,3 +233,55 @@ Format:
 ```
 [${log_level}] [${timestamp}] [${Thread ID}] ${logger_name} >> ${filename}:${line} ${message}
 ```
+
+# Versionning
+
+When loading a holo file or a compute settings, Holovibes will apply patch to it in order to convert them to their latest version. This is done inside `Backend/includes/version/`. They are two converters, one for holo file (done by the class `HoloFileConverter`) and one for the compute settings (done by `ComputeSettingsConverter`).
+
+Both have a single public member `latest_version` and a single static function for converting.
+They have an array of all patches build in th `init()` function. Each path has a json patch attached to it.
+
+## Holo file version
+
+The version of the file is stored in the header. When you change the format of the file (header, add new entry to the footer) you need to:
+1. Update the latest version inside the `HoloFileConverter` struct inside `Backend/includes/version/holo_file_converter.hh`
+2. Add a new entry in the array inside the `HoloFileConverter::init()`. The object takes three arguments: the source version, the relative path of the json patch (they are stored inside `Backend/assets/json_patches_holofile/`) or empty string if none to apply and the converting function to call.
+
+Here an example:
+```cpp
+void convert_v3_to_v4(io_files::InputHoloFile& input, json& footer, const json& json_patch)
+{
+    // Do stuff
+}
+
+void HoloFileConverter::init()
+{
+    converters_ = {
+        {2, "patch_v2_to_v3.json", convert_default}, // Apply solely the json patch in order to convert from v2 to v3
+        {3, "", convert_v3_to_v4}, // Does not apply any json patch but will call convert_v3_to_v4
+    };
+}
+```
+
+## Compute settings version
+
+When adding, renaming or deleting a compute setting you need to:
+1. Add a new entry in the enum `ComputeSettingsVersion` (inside `enum_compute_settings_version.hh`) with a small comment describing what you have changed.
+2. Change the member function `ComputeSettingsConverter::latest_version` (inside `compute_settings_converter.hh`)
+3. Add a new entry in the patch list inside `ComputeSettingsConverter::init()`. The object takes three argument, the compute setting source version, the relative path of the json patch (they are stored inside `Backend/assets/json_patches_settings/`) or empty string if none to apply
+
+Example:
+```cpp
+static void convert_v1_to_v2(json& compute_setting)
+{
+    // Do stuff on the json
+}
+
+void ComputeSettingsConverter::init()
+{
+    converters_ = {
+        {ComputeSettingsVersion::NONE, "patch_v1.json", convert_default}, // Apply solely the patch
+        {ComputeSettingsVersion::V1, "", convert_v1_to_v2}, // Apply no patch and run the function
+    };
+}
+```

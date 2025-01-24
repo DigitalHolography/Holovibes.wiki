@@ -13,7 +13,7 @@ The definition of the API is split into multiple modules. The main API is a sing
 | `contrast`    | contrast, log and reticle display.                                                                                                                                                                                     |
 | `filter2d`    | filter 2D                                                                                                                                                                                                              |
 | `global_pp`   | global post processing computation: registration, renormalization and convolution.                                                                                                                                     |
-| `information` | credits, benchmark mode, boundary, documentation URL and information display.                                                                                                                                          |
+| `information` | credits, benchmark mode, boundary, documentation URL, cuda version, logger and statistics (hardware, queues usage).                                                                                                                                          |
 | `input`       | camera, file loading and the input queue.                                                                                                                                                                              |
 | `record`      | start and stop record, record mode, record file, chart record and record queue.                                                                                                                                        |
 | `transform`   | space (ST) and time transformation (TT) algorithm: batch size, time stride, TT size, ST algorithm, TT algotirhm, lambda, z distance, frequencies/eigen values ranges, fft shift, unwrapping 2d and cuts output buffer. |
@@ -30,8 +30,7 @@ For example for `set_batch_size`:
 
 Getters functions returns directly a value.
 
-Setters return a `ApiCode` enum indicating if the operation succeed or an error code otherwise.
-
+Most setters return a `ApiCode` indicating if the operation succeed or an error code otherwise.
 Each time something went wrong a warning log is printed in order to gave more insight.
 
 ## Usage
@@ -69,10 +68,6 @@ When adding functions think as follow:
 > - Exposes the fewest possible function to the user make internals one private and use friend if necessary.
 > - Create the fewest possible functions in the API, it must remain logical and easy to understand.
 > - Always think from the dev user point of view (the one that will use the API).
-
-# Pipe
-
-It's where all computation are done.
 
 # Request system
 
@@ -177,11 +172,14 @@ delayed_settings.get<int>(); // 42
 All settings are stored in a `RealtimeSettingsContainer` inside `holovibes.hh`. Default values are given to them in the ctor.
 
 The pipe stores some of these settings in three containers (defined in `icompute.hh`):
-- `realtime_settings_`: stores settings that don't need a refresh of the pipe
-- `pipe_refresh_settings_`: stores settings that are updated solely on pipe refresh (like space transform, add/remove a computation step, allocate/deallocate a buffer).
-- `onrestart_settings_`: stores settings that need a restart of the pipe to be applied (like the record queue location or the output buffer size).
 
-Other computation steps (Analysis, Post process, Rendering, ...) also have containers.
+All settings inside submodules of the pipe (fourrier, converts, post-process, ...) has also been updated.
+- `realtime_settings_`: settings that needs to be updated directly and do not trigger pipe refresh or clear the accumulation queue.
+- `pipe_cycle_settings_`: settings that are updated at the end of a pipe cycle. When updated, the accumulation queue will be cleared and the auto-contrast reapplied. Typically settings inside lambda
+- `pipe_refresh_settings_`: settings that are updated at the end of a pipe cycle and trigger a pipe refresh. Typically settings outside lambda that are used to build the pipe (add/remove a computation step, allocate/deallocate buffers).
+- `onrestart_settings_`: settings that does not change during the entire life time of the object. (like the record queue location or the output buffer size).
+
+Other computation steps (Analysis, Post process, Rendering, ...) also have containers. They **MUST** respect the ordering defined in `icompute.hh`.
 
 ## Access (get, set)
 
@@ -234,12 +232,16 @@ Format:
 [${log_level}] [${timestamp}] [${Thread ID}] ${logger_name} >> ${filename}:${line} ${message}
 ```
 
-# Versionning
+# Versioning
 
 When loading a holo file or a compute settings, Holovibes will apply patch to it in order to convert them to their latest version. This is done inside `Backend/includes/version/`. They are two converters, one for holo file (done by the class `HoloFileConverter`) and one for the compute settings (done by `ComputeSettingsConverter`).
 
 Both have a single public member `latest_version` and a single static function for converting.
 They have an array of all patches build in th `init()` function. Each path has a json patch attached to it.
+
+## Json patch
+
+They are small file written in json that specifies how to change a json ([RFC](https://datatracker.ietf.org/doc/html/rfc6902)). Operations are: add, remove, replace, move, copy and test.
 
 ## Holo file version
 

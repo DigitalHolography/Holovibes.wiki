@@ -37,8 +37,20 @@
 | Running | `./dev.py run` | `./build/bin/Holovibes.exe` |
 | Create an Installer (you must be in `build/bin`) | `cpack` | |
 
+# Alternative build/clean build path
+
+1. **In a git bash (as it can sometimes fail in cmd):**
+- python dev.py clean (to clean everything)
+
+2. **In a cmd:**
+- conan install . --build missing --settings compiler.cppstd=20 --settings build_type=Release -o opencv/*:with_webp=False
+- build\generators\conanbuild.bat && cmake --preset conan-release
+- build\generators\conanbuild.bat && cmake --build --preset conan-release
+- python dev.py run
+
 # Troubleshooting
 
+- If you encounter an issue with doxygen you can simply comment out any reference to this library in the associated cmake as well as in the conanfile.py build_requirements() function
 - If you encounter the issue `clang_rt.asan_dbg_dynamic-x86_64.dll: cannot open shared object file: No such file or directory`. You have to find the file and put it in your PATH or copy it into the build directory for it to work
 - If `./dev.py` tells you that it cannot find conan or cmake. Please check if it's in your PATH.
 - If conan tells you that the `XXX/system` package needs to be installed. Please install the package `XXX` manually on your system
